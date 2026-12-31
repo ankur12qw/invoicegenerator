@@ -3,9 +3,9 @@
   <h2 id="pro-title">{{ app.name }} Pro</h2>
 
   @if (license.isPro()) {
-    <p class="ok">Pro is active on this device.</p>
-    <p class="muted">Moving to a new computer? Remove the license here first, then enter it there.</p>
-    <button type="button" [disabled]="busy()" (click)="deactivate()">Remove license from this device</button>
+    <p class="ok">Pro is active in this browser.</p>
+    <p class="muted">One key works on up to {{ app.maxActivations }} browsers or devices.</p>
+    <button type="button" (click)="deactivate()">Remove license from this browser</button>
   } @else {
     <ul class="features">
       <li>Your logo on every invoice</li>
@@ -14,7 +14,7 @@
       <li>Your own brand color</li>
     </ul>
     <a class="btn primary" [href]="app.checkoutUrl" target="_blank" rel="noopener">Get Pro — {{ app.priceLabel }}</a>
-    <p class="muted">You'll get a license key by email. Paste it below.</p>
+    <p class="muted">Gumroad emails you a license key after purchase. Paste it below.</p>
     <form class="row" (submit)="$event.preventDefault(); activate(key)">
       <input #key placeholder="License key" aria-label="License key" autocomplete="off" />
       <button type="submit" [disabled]="busy()">{{ busy() ? 'Checking…' : 'Activate' }}</button>
@@ -23,4 +23,7 @@
 
   @if (error()) { <p class="err" role="alert">{{ error() }}</p> }
   @if (success()) { <p class="ok" role="status">{{ success() }}</p> }
+  @if (app.supportEmail) {
+    <p class="muted">Need help? <a [href]="'mailto:' + app.supportEmail">{{ app.supportEmail }}</a></p>
+  }
 </dialog>

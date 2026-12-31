@@ -39,10 +39,8 @@ export class ProDialog {
     }
   }
 
-  protected async deactivate(): Promise<void> {
-    this.busy.set(true);
-    await this.license.deactivate();
-    this.busy.set(false);
-    this.success.set('License removed from this device.');
+  protected deactivate(): void {
+    this.license.deactivate();
+    this.success.set('License removed from this browser.');
   }
 }
