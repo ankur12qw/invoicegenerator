@@ -1,0 +1,64 @@
+<article class="sheet" [style.--accent]="accent()">
+  <header class="sheet-head">
+    <div>
+      @if (logo(); as src) { <img class="sheet-logo" [src]="src" alt="" /> }
+      <div class="party">
+        <strong>{{ inv().from.name || 'Your business' }}</strong>
+        @if (inv().from.address) { <div class="pre">{{ inv().from.address }}</div> }
+        @if (inv().from.email) { <div>{{ inv().from.email }}</div> }
+        @if (inv().from.phone) { <div>{{ inv().from.phone }}</div> }
+        @if (inv().from.taxId) { <div>Tax ID: {{ inv().from.taxId }}</div> }
+      </div>
+    </div>
+    <div class="doc-meta">
+      <h1>{{ isQuote() ? 'QUOTE' : 'INVOICE' }}</h1>
+      <dl>
+        <dt>No.</dt><dd>{{ inv().number }}</dd>
+        <dt>Date</dt><dd>{{ date(inv().issueDate) }}</dd>
+        @if (inv().dueDate) { <dt>{{ isQuote() ? 'Valid until' : 'Due' }}</dt><dd>{{ date(inv().dueDate) }}</dd> }
+      </dl>
+    </div>
+  </header>
+
+  <section class="bill-to">
+    <h3>{{ isQuote() ? 'Prepared for' : 'Bill to' }}</h3>
+    <div class="party">
+      <strong>{{ inv().to.name || 'Client name' }}</strong>
+      @if (inv().to.address) { <div class="pre">{{ inv().to.address }}</div> }
+      @if (inv().to.email) { <div>{{ inv().to.email }}</div> }
+      @if (inv().to.phone) { <div>{{ inv().to.phone }}</div> }
+      @if (inv().to.taxId) { <div>Tax ID: {{ inv().to.taxId }}</div> }
+    </div>
+  </section>
+
+  <table class="lines">
+    <thead>
+      <tr><th>Description</th><th class="num">Qty</th><th class="num">Rate</th><th class="num">Amount</th></tr>
+    </thead>
+    <tbody>
+      @for (item of inv().items; track $index) {
+        <tr>
+          <td>{{ item.description || '—' }}</td>
+          <td class="num">{{ num(item.quantity) }}</td>
+          <td class="num">{{ money(num(item.rate)) }}</td>
+          <td class="num">{{ money(lineAmount(item)) }}</td>
+        </tr>
+      }
+    </tbody>
+  </table>
+
+  <table class="totals">
+    <tr><td>Subtotal</td><td class="num">{{ money(totals().subtotal) }}</td></tr>
+    @if (totals().discount) { <tr><td>Discount</td><td class="num">−{{ money(totals().discount) }}</td></tr> }
+    @if (num(inv().taxRate)) { <tr><td>Tax ({{ num(inv().taxRate) }}%)</td><td class="num">{{ money(totals().tax) }}</td></tr> }
+    <tr class="grand"><td>{{ isQuote() ? 'Total' : 'Amount due' }}</td><td class="num">{{ money(totals().total) }}</td></tr>
+  </table>
+
+  @if (inv().notes) {
+    <section class="notes"><h3>Notes</h3><div class="pre">{{ inv().notes }}</div></section>
+  }
+
+  @if (!license.isPro()) {
+    <footer class="watermark">Made with {{ appName }} — free invoice generator</footer>
+  }
+</article>

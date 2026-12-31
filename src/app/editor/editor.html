@@ -1,0 +1,94 @@
+<form class="editor" [formGroup]="form" (submit)="$event.preventDefault()">
+  <section class="card">
+    <div class="seg">
+      <label><input type="radio" formControlName="docType" value="invoice" /> Invoice</label>
+      <label><input type="radio" formControlName="docType" value="quote" /> Quote</label>
+    </div>
+    <div class="grid2">
+      <label>Number <input formControlName="number" /></label>
+      <label>Currency
+        <select formControlName="currency">
+          @for (c of currencies; track c) { <option [value]="c">{{ c }}</option> }
+        </select>
+      </label>
+      <label>Date <input type="date" formControlName="issueDate" /></label>
+      <label>{{ form.controls.docType.value === 'quote' ? 'Valid until' : 'Due date' }}
+        <input type="date" formControlName="dueDate" />
+      </label>
+    </div>
+  </section>
+
+  <section class="card" formGroupName="from">
+    <h2>Your details</h2>
+    <div class="grid2">
+      <label>Name / business <input formControlName="name" autocomplete="organization" /></label>
+      <label>Email <input type="email" formControlName="email" autocomplete="email" /></label>
+      <label>Phone <input formControlName="phone" autocomplete="tel" /></label>
+      <label>Tax ID <input formControlName="taxId" placeholder="VAT / GST (optional)" /></label>
+    </div>
+    <label>Address <textarea rows="2" formControlName="address"></textarea></label>
+
+    <div class="row">
+      <input #logoFile type="file" accept="image/png,image/jpeg,image/webp" hidden (change)="onLogo(logoFile)" />
+      @if (form.controls.logo.value && license.isPro()) {
+        <img class="logo-thumb" [src]="form.controls.logo.value" alt="Your logo" />
+        <button type="button" class="link" (click)="removeLogo()">Remove logo</button>
+      } @else {
+        <button type="button" (click)="pickLogo(logoFile)">Add logo @if (!license.isPro()) { <span class="lock">PRO</span> }</button>
+      }
+      @if (license.isPro()) {
+        <label class="inline">Brand color <input type="color" [formControl]="form.controls.accent" /></label>
+      } @else {
+        <button type="button" (click)="upgrade.emit()">Brand color <span class="lock">PRO</span></button>
+      }
+    </div>
+  </section>
+
+  <section class="card" formGroupName="to">
+    <div class="row between">
+      <h2>Bill to</h2>
+      @if (license.isPro() && clients.list().length) {
+        <select #pick aria-label="Load saved client" (change)="loadClient(pick)">
+          <option value="">Load saved client…</option>
+          @for (c of clients.list(); track $index) { <option [value]="$index">{{ c.name }}</option> }
+        </select>
+      }
+    </div>
+    <div class="grid2">
+      <label>Client name <input formControlName="name" /></label>
+      <label>Email <input type="email" formControlName="email" /></label>
+      <label>Phone <input formControlName="phone" /></label>
+      <label>Tax ID <input formControlName="taxId" /></label>
+    </div>
+    <label>Address <textarea rows="2" formControlName="address"></textarea></label>
+    <div class="row">
+      <button type="button" (click)="saveClient()">Save client @if (!license.isPro()) { <span class="lock">PRO</span> }</button>
+    </div>
+  </section>
+
+  <section class="card">
+    <h2>Items</h2>
+    <div class="items" formArrayName="items">
+      <div class="item head" aria-hidden="true"><span>Description</span><span>Qty</span><span>Rate</span><span></span></div>
+      @for (item of draft.items.controls; track item; let i = $index) {
+        <div class="item" [formGroupName]="i">
+          <input formControlName="description" placeholder="e.g. Website design" aria-label="Description" />
+          <input type="number" min="0" step="any" formControlName="quantity" aria-label="Quantity" />
+          <input type="number" min="0" step="any" formControlName="rate" aria-label="Rate" />
+          <button type="button" class="icon" (click)="draft.removeItem(i)" aria-label="Remove item">✕</button>
+        </div>
+      }
+    </div>
+    <button type="button" (click)="draft.addItem()">+ Add item</button>
+
+    <div class="grid2 mt">
+      <label>Tax % <input type="number" min="0" step="any" formControlName="taxRate" /></label>
+      <label>Discount (amount) <input type="number" min="0" step="any" formControlName="discount" /></label>
+    </div>
+    <label>Notes / payment details
+      <textarea rows="3" formControlName="notes" placeholder="Bank details, payment terms, thank-you note…"></textarea>
+    </label>
+  </section>
+
+  @if (message()) { <p class="toast" role="status">{{ message() }}</p> }
+</form>

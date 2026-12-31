@@ -1,0 +1,26 @@
+<dialog #dlg class="pro" aria-labelledby="pro-title">
+  <button type="button" class="icon close" (click)="close()" aria-label="Close">✕</button>
+  <h2 id="pro-title">{{ app.name }} Pro</h2>
+
+  @if (license.isPro()) {
+    <p class="ok">Pro is active on this device.</p>
+    <p class="muted">Moving to a new computer? Remove the license here first, then enter it there.</p>
+    <button type="button" [disabled]="busy()" (click)="deactivate()">Remove license from this device</button>
+  } @else {
+    <ul class="features">
+      <li>Your logo on every invoice</li>
+      <li>No "Made with {{ app.name }}" footer</li>
+      <li>Save clients and reuse them</li>
+      <li>Your own brand color</li>
+    </ul>
+    <a class="btn primary" [href]="app.checkoutUrl" target="_blank" rel="noopener">Get Pro — {{ app.priceLabel }}</a>
+    <p class="muted">You'll get a license key by email. Paste it below.</p>
+    <form class="row" (submit)="$event.preventDefault(); activate(key)">
+      <input #key placeholder="License key" aria-label="License key" autocomplete="off" />
+      <button type="submit" [disabled]="busy()">{{ busy() ? 'Checking…' : 'Activate' }}</button>
+    </form>
+  }
+
+  @if (error()) { <p class="err" role="alert">{{ error() }}</p> }
+  @if (success()) { <p class="ok" role="status">{{ success() }}</p> }
+</dialog>

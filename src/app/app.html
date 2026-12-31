@@ -1,0 +1,19 @@
+<header class="topbar no-print">
+  <div class="brand">{{ appName }}</div>
+  <nav>
+    <button type="button" (click)="newDocument()">New</button>
+    <button type="button" class="primary" (click)="downloadPdf()">Download PDF</button>
+    <button type="button" class="pro-btn" (click)="pro.open()">
+      {{ license.isPro() ? 'Pro ✓' : 'Go Pro' }}
+    </button>
+  </nav>
+</header>
+
+<main class="layout">
+  <app-editor class="no-print" (upgrade)="pro.open()" />
+  <div class="preview-wrap">
+    <app-preview />
+  </div>
+</main>
+
+<app-pro-dialog #pro />
