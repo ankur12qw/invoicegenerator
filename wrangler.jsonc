@@ -1,0 +1,10 @@
+// Cloudflare Workers (static assets) config. Serves the Angular build; no server code.
+// The "name" must match the project name you choose in the Cloudflare dashboard.
+{
+  "name": "invoicegenerator",
+  "compatibility_date": "2026-12-01",
+  "assets": {
+    "directory": "./dist/invoice-app/browser",
+    "not_found_handling": "single-page-application"
+  }
+}

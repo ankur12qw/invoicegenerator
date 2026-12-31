@@ -1,6 +1,6 @@
 # Billwisp launch posts
 
-Replace `https://YOUR-SITE.pages.dev` with your live link before posting. Post from your own accounts, answer comments yourself, and read each community's rules first. Many subreddits only allow self-promotion in a weekly thread.
+Replace `https://YOUR-SITE.workers.dev` with your live link before posting. Post from your own accounts, answer comments yourself, and read each community's rules first. Many subreddits only allow self-promotion in a weekly thread.
 
 ---
 
@@ -11,7 +11,7 @@ Replace `https://YOUR-SITE.pages.dev` with your live link before posting. Post f
 **Body:**
 I freelance on the side and got tired of invoice tools that want an account, an email, and a monthly plan just to send one PDF.
 
-So I made Billwisp: https://YOUR-SITE.pages.dev
+So I made Billwisp: https://YOUR-SITE.workers.dev
 
 - Fill in your details, client and line items. Tax, discount and totals are calculated.
 - Invoice or quote, 14 currencies
@@ -27,7 +27,7 @@ Built with Angular. I'd love feedback: what's missing that would stop you from u
 ## Reddit: r/freelance or r/smallbusiness (check the rules; usually the weekly promo thread only)
 
 **Comment for the promo thread:**
-Free invoice and quote generator, no sign-up. Data stays in your browser, and you can export a PDF in about a minute. Feedback welcome: https://YOUR-SITE.pages.dev
+Free invoice and quote generator, no sign-up. Data stays in your browser, and you can export a PDF in about a minute. Feedback welcome: https://YOUR-SITE.workers.dev
 
 Elsewhere in these subs, don't post links. Answer invoicing questions helpfully, and only mention the tool when someone asks for one.
 
@@ -38,13 +38,13 @@ Elsewhere in these subs, don't post links. Answer invoicing questions helpfully,
 **Title:** Launched Billwisp: a free, no-backend invoice generator with a $12 one-time upgrade
 
 **Body:**
-**What:** a browser-only invoice and quote generator for freelancers: https://YOUR-SITE.pages.dev
+**What:** a browser-only invoice and quote generator for freelancers: https://YOUR-SITE.workers.dev
 
 **Why:** most invoice tools are SaaS with accounts and subscriptions, but many freelancers send fewer than 5 invoices a month and just want a PDF.
 
 **Model:** the free version is fully usable. A one-time $12 Pro upgrade adds a logo, a brand color, saved clients, and removes the footer. Payments and license keys go through Gumroad.
 
-**Stack and cost:** Angular, static hosting on Cloudflare Pages, and no server, so running costs are $0.
+**Stack and cost:** Angular, static hosting on Cloudflare, and no server, so running costs are $0.
 
 **What I'm testing:** whether a one-time price converts better than a subscription for this audience. I'll share numbers after 30 days.
 

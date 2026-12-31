@@ -46,19 +46,21 @@ npm run build      # production build in dist/invoice-app/browser
 6. Test: in Gumroad, give yourself a 100% discount code, buy your own product, and paste the
    key into the app. (Then reset the key's uses in the sale's details if you want.)
 
-### 2. Deploy (Cloudflare Pages, free)
+### 2. Deploy (Cloudflare Workers, free)
 
 1. Sign up at dash.cloudflare.com.
-2. **Workers & Pages → Create → Pages → Connect to Git**, pick this repo.
-3. Build settings:
-   - Framework preset: **None** (or Angular)
+2. **Workers & Pages → Create application → From Git repository**, connect GitHub, pick this repo.
+3. Settings:
+   - Project name: **invoicegenerator** (must match `name` in `wrangler.jsonc`)
    - Build command: `npm run build`
-   - Build output directory: `dist/invoice-app/browser`
-4. Save and deploy. You get a free `https://<project>.pages.dev` address.
+   - Deploy command: `npx wrangler deploy`
+4. Deploy. You get a free `https://invoicegenerator.<your-subdomain>.workers.dev` address.
    Every push to `main` redeploys automatically.
 
-`.node-version` tells Cloudflare which Node to use, and `public/_headers` adds basic security
-headers. (Netlify and Vercel also work with the same build command and output folder.)
+`wrangler.jsonc` tells Cloudflare to serve `dist/invoice-app/browser` as static files (no server
+code, so it stays within the free plan). `.node-version` sets the Node version and
+`public/_headers` adds basic security headers. Netlify and Vercel also work with build command
+`npm run build` and output folder `dist/invoice-app/browser`.
 
 ### 3. Get the first users
 
