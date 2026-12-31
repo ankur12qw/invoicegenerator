@@ -11,7 +11,7 @@ No sign-up, no server, no database. Data is saved in the user's browser.
 - Saved clients
 - Brand color
 
-**Running cost: $0.** Hosting is free on Cloudflare Pages. Gumroad has no monthly fee and
+**Running cost: $0.** Hosting is free on Cloudflare. Gumroad has no monthly fee and
 takes a cut only when you sell (about 10% + $0.50 plus card processing, so you keep roughly
 $9.60 of a $12 sale). Gumroad also collects and pays sales tax/VAT for you.
 
@@ -104,7 +104,7 @@ low-price browser tools. If it ever matters, move the check into a small serverl
 | `src/app/preview/` | The invoice sheet (also what gets printed) |
 | `src/app/pro-dialog/` | Upgrade / license key dialog |
 | `src/styles.css` | All styles, including the print (PDF) layout |
-| `public/_headers` | Security headers for Cloudflare Pages / Netlify |
+| `public/_headers` | Security headers for Cloudflare / Netlify |
 
 **PDF:** "Download PDF" opens the browser's print dialog with a print-only layout. Users pick
 "Save as PDF". This gives sharp, selectable text with no PDF library.
