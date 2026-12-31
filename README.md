@@ -1,4 +1,4 @@
-# SnapInvoice — free invoice & quote generator
+# Billwisp — free invoice & quote generator
 
 An Angular app that makes professional PDF invoices and quotes in the browser.
 No sign-up, no server, no database. Data is saved in the user's browser.
@@ -7,7 +7,7 @@ No sign-up, no server, no database. Data is saved in the user's browser.
 (sold through [Lemon Squeezy](https://www.lemonsqueezy.com)) unlocks:
 
 - Logo on the invoice
-- No "Made with SnapInvoice" footer
+- No "Made with Billwisp" footer
 - Saved clients
 - Brand color
 
@@ -27,7 +27,7 @@ npm run build      # production build in dist/invoice-app/browser
 
 1. Create a free account at lemonsqueezy.com and a store. Lemon Squeezy is the
    merchant of record, so it handles VAT/sales tax and pays you out.
-2. Create a product, for example "SnapInvoice Pro", price **$12**, single payment.
+2. Create a product, for example "Billwisp Pro", price **$12**, single payment.
 3. In the product settings, turn on **License keys** (activation limit 3 is a good default).
 4. Copy the product's **checkout link** and its **product ID**.
 5. Put them in `src/app/config.ts`:
@@ -45,11 +45,11 @@ the build command and output folder.
 
 **Vercel:** import the repo, framework "Angular", output directory `dist/invoice-app/browser`.
 
-Optional: buy a domain (~$10/year), for example `snapinvoice.app`, and connect it.
+Optional: buy a domain (~$10/year), for example `billwisp.app`, and connect it.
 
 ### 3. Rename (recommended)
 
-"SnapInvoice" is a placeholder. Check the name isn't taken, then change it in
+"Billwisp" is a placeholder. Check the name isn't taken, then change it in
 `src/app/config.ts` and `src/index.html` (title, description, FAQ text).
 
 ### 4. Get the first users

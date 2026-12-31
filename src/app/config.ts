@@ -3,7 +3,7 @@
  * See README.md → "Set up payments".
  */
 export const APP = {
-  name: 'SnapInvoice',
+  name: 'Billwisp',
   /** Shown on the Pro button and dialog. Keep in sync with your Lemon Squeezy price. */
   priceLabel: '$12 one-time',
   /** Lemon Squeezy → Products → your product → Share → checkout link. */
